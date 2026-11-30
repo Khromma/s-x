@@ -658,8 +658,6 @@
         const speakOutputBtn = document.getElementById('speakOutputBtn');
         const copyOutputBtn = document.getElementById('copyOutputBtn');
         const clearBtn = document.getElementById('clearBtn');
-
-        inputText.focus();
         
         function clearVis() {
           const val = inputText.value.trim();
@@ -679,7 +677,6 @@
           inputText.value = "";
           outputText.value = "";
           clearVis();
-          inputText.focus();
           updateUrlParameters();
           updateTitleFromInput();
         }
@@ -728,7 +725,6 @@
             inputText.value = outputText.value;
             outputText.value = tempText;
 
-            inputText.focus();
             translateText();
             updateUrlParameters();
             updateTitleFromInput();
@@ -801,7 +797,6 @@
                 utterance.lang = langCode;
             }
             window.speechSynthesis.speak(utterance);
-            inputText.focus();
         }
 
         speakInputBtn.addEventListener('click', () => {
@@ -825,7 +820,6 @@
             } catch (err) {
                 alert('Failed to copy text.');
             }
-            inputText.focus();
         }
 
         copyInputBtn.addEventListener('click', () => {
