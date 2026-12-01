@@ -266,13 +266,19 @@
             justify-content: center;
         }
 
-        .action-btn:hover {
+        .action-btn:hover:not(:disabled) {
             transform: translateY(-1px);
             opacity: 0.9;
         }
 
-        .action-btn:active {
+        .action-btn:active:not(:disabled) {
             transform: scale(0.96);
+        }
+
+        .action-btn:disabled {
+            cursor: not-allowed;
+            transform: none;
+            filter: blur(0.6px) brightness(0.85);
         }
 
         .btn-icon {
@@ -646,6 +652,139 @@
             "zu": "Zulu"
         };
 
+const noSpeechLangCodes = [
+  "auto",
+  "ab",
+  "ace",
+  "ach",
+  "af",
+  "sq",
+  "alz",
+  "am",
+  "hy",
+  "as",
+  "awa",
+  "ay",
+  "az",
+  "ban",
+  "bm",
+  "ba",
+  "eu",
+  "btx",
+  "bts",
+  "bbc",
+  "be",
+  "bem",
+  "bew",
+  "bho",
+  "bik",
+  "bs",
+  "br",
+  "bua",
+  "ceb",
+  "ny",
+  "cv",
+  "co",
+  "crh",
+  "din",
+  "doi",
+  "dz",
+  "eo",
+  "ee",
+  "fo",
+  "fj",
+  "tl",
+  "fy",
+  "ff",
+  "ga",
+  "gn",
+  "gu",
+  "ht",
+  "ha",
+  "haw",
+  "hmn",
+  "is",
+  "ig",
+  "ilo",
+  "jv",
+  "km",
+  "rw",
+  "gom",
+  "kri",
+  "ku",
+  "ckb",
+  "ky",
+  "lo",
+  "la",
+  "ln",
+  "lg",
+  "lb",
+  "mk",
+  "mad",
+  "mai",
+  "mak",
+  "mg",
+  "ml",
+  "mt",
+  "gv",
+  "mi",
+  "mni-Mtei",
+  "min",
+  "lus",
+  "mn",
+  "my",
+  "nr",
+  "ne",
+  "nso",
+  "nus",
+  "nyan",
+  "or",
+  "om",
+  "os",
+  "pag",
+  "pap",
+  "ps",
+  "pa",
+  "qu",
+  "rom",
+  "rn",
+  "sm",
+  "sg",
+  "sa",
+  "sat",
+  "gd",
+  "sr",
+  "st",
+  "sn",
+  "scn",
+  "sd",
+  "si",
+  "so",
+  "su",
+  "sw",
+  "ss",
+  "tg",
+  "tt",
+  "bo",
+  "ti",
+  "tpi",
+  "ts",
+  "tn",
+  "tk",
+  "ak",
+  "ug",
+  "uz",
+  "vec",
+  "war",
+  "cy",
+  "xh",
+  "yi",
+  "yo",
+  "yua",
+  "zap",
+  "zu"
+];
+
         const sourceLang = document.getElementById('sourceLang');
         const targetLang = document.getElementById('targetLang');
         const inputText = document.getElementById('inputText');
@@ -711,8 +850,14 @@
 
         sourceLang.addEventListener('change', translateText);
         sourceLang.addEventListener('change', changeTextsAlignment);
+        sourceLang.addEventListener('change', () => {
+            checkPermiseForSpeakBtn(speakInputBtn, sourceLang.value);
+        });
         targetLang.addEventListener('change', translateText);
         targetLang.addEventListener('change', changeTextsAlignment);
+        targetLang.addEventListener('change', () => {
+            checkPermiseForSpeakBtn(speakOutputBtn, targetLang.value);
+        });
 
         swapBtn.addEventListener('click', () => {
             if (sourceLang.value === 'auto') return;
@@ -729,6 +874,8 @@
             updateUrlParameters();
             updateTitleFromInput();
             changeTextsAlignment();
+            checkPermiseForSpeakBtn(speakInputBtn, sourceLang.value);
+            checkPermiseForSpeakBtn(speakOutputBtn, targetLang.value);
         });
 
         async function translateText() {
@@ -783,20 +930,36 @@
 
             voiceTranslationBtn.addEventListener('click', enableVoiceTranslation);
 
+        function checkPermiseForSpeakBtn(button, langCode) {
+            if (noSpeechLangCodes.includes(langCode)) {
+                button.disabled = true;
+                button.setAttribute('title', 'Text-to-Speech is not supported in this language.');
+            } else {
+                button.disabled = true;
+                if (button === speakInputBtn) {
+                    button.setAttribute('title', 'Speak Text to Translate (Press "S")');
+                } 
+                if (button === speakOutputBtn) {
+                    button.setAttribute('title', 'Speak Translated Text (Press "L")');
+                }
+            }
+        }
+            
         function speakText(text, langCode) {
             if (!text.trim()) return;
             if (!('speechSynthesis' in window)) {
-                alert('Text-to-speech is not supported in this browser.');
+                alert('Text-to-Speech is not supported in this browser.');
                 return;
             }
 
             window.speechSynthesis.cancel();
 
             const utterance = new SpeechSynthesisUtterance(text);
-            if (langCode && langCode !== 'auto') {
+            if (langCode && !noSpeechLangCodes.includes(langCode)) {
                 utterance.lang = langCode;
+                window.speechSynthesis.speak(utterance);
             }
-            window.speechSynthesis.speak(utterance);
+            
         }
 
         speakInputBtn.addEventListener('click', () => {
@@ -886,7 +1049,9 @@ function matchInput() {
   clearVis();
   translateText();
   updateTitleFromInput();
-    changeTextsAlignment();
+  changeTextsAlignment();
+  checkPermiseForSpeakBtn(speakInputBtn, sourceLang.value);
+  checkPermiseForSpeakBtn(speakOutputBtn, targetLang.value);
 }
             
         function updateTitleFromInput() {
