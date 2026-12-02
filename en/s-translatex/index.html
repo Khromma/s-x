@@ -935,7 +935,7 @@ const noSpeechLangCodes = [
                 button.disabled = true;
                 button.setAttribute('title', 'Text-to-Speech is not supported in this language.');
             } else {
-                button.disabled = true;
+                button.disabled = false;
                 if (button === speakInputBtn) {
                     button.setAttribute('title', 'Speak Text to Translate (Press "S")');
                 } 
