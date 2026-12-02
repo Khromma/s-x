@@ -147,7 +147,20 @@
   font-weight: 900;
   src: url('../../assets/montserrat-900italic.woff2') format('woff2');
 }
-
+@font-face {
+  font-display: swap;
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: bold;
+  src: url('../../assets/montserrat-700.woff2') format('woff2');
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: bold;
+  src: url('../../assets/montserrat-700italic.woff2') format('woff2');
+}
 
         html, body {
             background-color: #ffffff;
@@ -240,7 +253,6 @@
             height: clamp(60px, 12vh, 80px);
             padding: 14px;
             font-size: clamp(20px, 5vw, 28px);
-            font-weight: 600;
             text-align: right;
             border-radius: 25px;
             outline: none;
@@ -250,7 +262,7 @@
             transition: all 0.2s ease;
             box-sizing: border-box;
             border: 2px solid var(--sxcg) !important;
-            font-weight: 600;
+            font-weight: 800;
             -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.35);
             text-shadow: 
                 0 1px 2px rgba(0, 0, 0, 0.55),
@@ -322,6 +334,7 @@
         }
 
         .btn-gradient {
+            background: #f0f0f0 !important;
             background-image: url("../../assets/color-gradient-bg.png") !important;
             background-size: cover !important;
             background-position: center !important;
