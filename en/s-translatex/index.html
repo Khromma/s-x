@@ -851,12 +851,12 @@ const noSpeechLangCodes = [
         sourceLang.addEventListener('change', translateText);
         sourceLang.addEventListener('change', changeTextsAlignment);
         sourceLang.addEventListener('change', () => {
-            checkPermiseForSpeakBtn(speakInputBtn, sourceLang.value);
+            checkPermisionForSpeakBtn(speakInputBtn, sourceLang.value);
         });
         targetLang.addEventListener('change', translateText);
         targetLang.addEventListener('change', changeTextsAlignment);
         targetLang.addEventListener('change', () => {
-            checkPermiseForSpeakBtn(speakOutputBtn, targetLang.value);
+            checkPermisionForSpeakBtn(speakOutputBtn, targetLang.value);
         });
 
         swapBtn.addEventListener('click', () => {
@@ -874,8 +874,8 @@ const noSpeechLangCodes = [
             updateUrlParameters();
             updateTitleFromInput();
             changeTextsAlignment();
-            checkPermiseForSpeakBtn(speakInputBtn, sourceLang.value);
-            checkPermiseForSpeakBtn(speakOutputBtn, targetLang.value);
+            checkPermisionForSpeakBtn(speakInputBtn, sourceLang.value);
+            checkPermisionForSpeakBtn(speakOutputBtn, targetLang.value);
         });
 
         async function translateText() {
@@ -930,7 +930,7 @@ const noSpeechLangCodes = [
 
             voiceTranslationBtn.addEventListener('click', enableVoiceTranslation);
 
-        function checkPermiseForSpeakBtn(button, langCode) {
+        function checkPermisionForSpeakBtn(button, langCode) {
             if (noSpeechLangCodes.includes(langCode)) {
                 button.disabled = true;
                 button.setAttribute('title', 'Text-to-Speech is not supported in this language.');
@@ -1050,8 +1050,8 @@ function matchInput() {
   translateText();
   updateTitleFromInput();
   changeTextsAlignment();
-  checkPermiseForSpeakBtn(speakInputBtn, sourceLang.value);
-  checkPermiseForSpeakBtn(speakOutputBtn, targetLang.value);
+  checkPermisionForSpeakBtn(speakInputBtn, sourceLang.value);
+  checkPermisionForSpeakBtn(speakOutputBtn, targetLang.value);
 }
             
         function updateTitleFromInput() {
