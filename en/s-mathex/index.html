@@ -400,18 +400,19 @@
           margin-top: 7px;
         }
 
-        .creator-info {
-            width: 150px;
+        .khromma-info {
+            width: 100%;
             height: 25px;
             flex-shrink: 0;
             margin-top: 12px;
             margin-left: 8px;
             align-self: flex-start;
-            background-image: url("../assets/by-khromma-info-en.png");
-            background-size: cover;      
-            background-position: center;  
+            background-image: url("../../assets/by-khromma-info-en.png");
+            background-size: auto 100%;   
+            background-position: left center;  
             background-repeat: no-repeat; 
         }
+
 
         @media (prefers-color-scheme: dark) {
             *, *::before, *::after {
@@ -440,8 +441,8 @@
                 color: #ffffff !important;
             }
 
-            .creator-info {
-                background-image: url(../assets/by-khromma-info-en-dark.png) !important;
+            .khromma-info {
+                background-image: url(../../assets/by-khromma-info-en-dark.png) !important;
             }
         }
     </style>
@@ -600,7 +601,7 @@
     <div class="end-line">
     </div>
 
-     <div class="creator-info"></div>
+     <div class="khromma-info"></div>
     
     <script>
 const display = document.getElementById('calcDisplay');
