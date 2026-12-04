@@ -452,29 +452,16 @@
         }
         
         .creator-info {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: flex-start;
-            width: 100%;
-            height: 35px;
-            gap: 4px;
+            width: 150px;
+            height: 25px;
+            flex-shrink: 0;
             margin-top: 12px;
             margin-left: 8px;
-        }
-        
-        .creator-text {
-            font-size: 20px;
-            font-family: "Fredoka", sans-serif;
-            line-height: 1.5;
-            color: #000000 !important;
-        }
-
-        .creator-logo {
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
-            flex-shrink: 0;
+            align-self: flex-start;
+            background-image: url("../assets/by-khromma-info-en.png");
+            background-size: cover;      
+            background-position: center;  
+            background-repeat: no-repeat; 
         }
 
         @media (prefers-color-scheme: dark) {
@@ -505,8 +492,8 @@
                 color: #ffffff !important;
             }
 
-            .creator-text {
-                color: #ffffff !important;
+            .creator-info {
+                background-image: url(../assets/by-khromma-info-en-dark.png) !important;
             }
         }
     </style>
@@ -518,7 +505,7 @@
     </header>
 
     <div class="return-bar">
-        <a href="../" title='Go Home (Press "R")'>
+        <a href="../" title='Go Home'>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#888888" class="return-svg">
                 <path d="M7.83,13l5.6,5.6L12,20L4,12l8-8l1.43,1.4L7.83,11H20v2H7.83Z"/>
             </svg>
@@ -526,26 +513,26 @@
     </div>
     <div class="translator-container" id="translatorContainer">
         <div class="controls-bar">
-            <select title='Source Language (Press "I")' id="sourceLang"></select>
-            <button class="swap-btn" title='Swap Languages (Press "W")' id="swapBtn">
+            <select title='Source Language' id="sourceLang"></select>
+            <button class="swap-btn" title='Swap Languages' id="swapBtn">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="btn-icon">
                   <path d="M6 9H18M15.5 6.5L18 9L15.5 11.5M18 15H6M8.5 12.5L6 15L8.5 17.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </button>
-            <select title='Target Language (Press "O")' id="targetLang"></select>
+            <select title='Target Language' id="targetLang"></select>
         </div>
 
         <div class="text-container">
             <div class="textarea-wrapper">
-                <textarea title='Text to Translate (Press "T")' id="inputText" placeholder="Text..."></textarea>
+                <textarea title='Text to Translate' id="inputText" placeholder="Text..."></textarea>
                 <div class="action-bar">
-                    <button class="action-btn" title='Start Voice Translation (Press "M")' id="voiceTranslationBtn">
+                    <button class="action-btn" title='Start Voice Translation' id="voiceTranslationBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="btn-icon">
                             <path fill="#ffffff" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
                             <path fill="#ffffff" d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
                         </svg>
                     </button>
-                    <button class="action-btn" title='Speak Text to Translate (Press "S")' id="speakInputBtn">
+                    <button class="action-btn" title='Speak Text to Translate' id="speakInputBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" class="btn-icon">
                           <path fill="#ffffff" d="M120 244H175L244 175V394L175 325H120Z"/>
                           <path fill="#ffffff" d="M147 271H186L216 241V328L186 298H147Z"/>
@@ -553,13 +540,13 @@
                           <path fill="#ffffff" d="M271 213C294 222 306 249 306 284C306 319 294 346 271 355Z"/>
                         </svg>
                     </button>
-                    <button class="action-btn" title='Copy Text to Translate (Press "C")' id="copyInputBtn">
+                    <button class="action-btn" title='Copy Text to Translate' id="copyInputBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="btn-icon">
                           <path d="M8 7V5C8 3.9 8.9 3 10 3H19C20.1 3 21 3.9 21 5V14C21 15.1 20.1 16 19 16H17" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                           <rect x="3" y="7" width="14" height="14" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/>
                         </svg>
                     </button>
-                    <button class="action-btn" title='Clear Entered Text (Press "X")' id="clearBtn">
+                    <button class="action-btn" title='Clear Entered Text' id="clearBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                           <path d="M8 8L16 16M16 8L8 16" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
                         </svg>
@@ -569,7 +556,7 @@
             <div class="textarea-wrapper">
                 <textarea title='Translated Text' id="outputText" placeholder="Translation..." readonly></textarea>
                 <div class="action-bar">
-                    <button class="action-btn" title='Speak Translated Text (Press "L")' id="speakOutputBtn">
+                    <button class="action-btn" title='Speak Translated Text' id="speakOutputBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" class="btn-icon">
                           <path fill="#ffffff" d="M120 244H175L244 175V394L175 325H120Z"/>
                           <path fill="#ffffff" d="M147 271H186L216 241V328L186 298H147Z"/>
@@ -577,7 +564,7 @@
                           <path fill="#ffffff" d="M271 213C294 222 306 249 306 284C306 319 294 346 271 355Z"/>
                         </svg>
                     </button>
-                    <button class="action-btn" title='Copy Translated Text (Press "Y")' id="copyOutputBtn">
+                    <button class="action-btn" title='Copy Translated Text' id="copyOutputBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="btn-icon">
                           <path d="M8 7V5C8 3.9 8.9 3 10 3H19C20.1 3 21 3.9 21 5V14C21 15.1 20.1 16 19 16H17" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                           <rect x="3" y="7" width="14" height="14" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/>
@@ -602,12 +589,7 @@
     <div class="end-line">
     </div>
 
-     <div class="creator-info">
-         <p class="creator-text">By</p>
-         <img class="creator-logo" src="../../assets/khromma-logo.png" alt="Khromma Logo">
-         <p translate="no" class="creator-text">Khromma</p>
-     </div>
-    
+     <div class="creator-info"></div>
         <script>
         const languages = {
             "auto": "Detect language",
@@ -1058,10 +1040,6 @@ const noSpeechLangCodes = [
                 }
             }
 
-            document.addEventListener('keydown', (e) => {
-                if (e.key.toLowerCase() === 'r') { window.location.href = "../" };
-            });
-
             function enableVoiceTranslation() {
                 var sourceLanguage = sourceLang.value;
                 var targetLanguage = targetLang.value;
@@ -1134,8 +1112,6 @@ const noSpeechLangCodes = [
             copyToClipboard(outputText.value, copyOutputBtn);
         });
 
-            
-                
         function updateUrlParameters() {
           var slValue = sourceLang.value;
           var tlValue = targetLang.value;
