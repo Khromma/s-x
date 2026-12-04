@@ -409,29 +409,13 @@
             }
 
             .creator-info {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: flex-start;
-                width: 100%;
-                height: 35px;
-                gap: 4px;
-                margin-top: 12px;
-                margin-left: 8px;
-            }
-        
-            .creator-text {
-                font-size: 20px;
-                font-family: "Fredoka", sans-serif;
-                line-height: 1.5;
-                color: #000000 !important;
-            }
-
-            .creator-logo {
-                width: 20px;
-                height: 20px;
-                object-fit: contain;
+                width: 150px;
+                height: 25px;
                 flex-shrink: 0;
+                background-image: url("../assets/by-khromma-info.png");
+                background-size: cover;      
+                background-position: center;  
+                background-repeat: no-repeat; 
             }
 
             @media (prefers-color-scheme: dark) {
@@ -469,8 +453,8 @@
                     background: #3c3c3c !important;
                 }
 
-                .creator-text {
-                    color: #ffffff !important;
+                .creator-info {
+                    background-image: url(../assets/by-khromma-info-dark.png) !important;
                 }
             }
         </style>
@@ -546,11 +530,7 @@
         <div class="end-line">
         </div>
 
-        <div class="creator-info">
-            <p class="creator-text">By</p>
-            <img class="creator-logo" src="../assets/khromma-logo.png" alt="Khromma Logo">
-            <p translate="no" class="creator-text">Khromma</p>
-        </div>
+        <div class="creator-info"></div>
         <script>
   var searchText = document.getElementById('searchText');
   var searchBtn = document.getElementById('searchBtn');
@@ -626,6 +606,10 @@ searchBtn.addEventListener('click', filterTools);
                 if (searchText.value === "") {
                     filterTools();
                 }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') filterTools();
             });
             
             function updateUrlParameters() {
