@@ -611,7 +611,7 @@ searchBtn.addEventListener('click', filterTools);
                 }
             });
 
-            document.addEventListener('keydown', (e) => {
+            searchText.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     filterTools();
