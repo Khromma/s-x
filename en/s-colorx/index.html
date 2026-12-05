@@ -650,7 +650,6 @@ function applyHEX() {
             utterance.lang = 'en';
 
             window.speechSynthesis.speak(utterance);
-            document.getElementById('rval').focus();
         }
 
         function speakHEX() {
@@ -666,7 +665,6 @@ function applyHEX() {
             utterance.lang = 'en';
 
             window.speechSynthesis.speak(utterance);
-            document.getElementById('hexarg').focus();
         }
 
         async function copyRGB() {
@@ -690,7 +688,6 @@ function applyHEX() {
             } catch (err) {
                 alert('Failed to copy result.');
             }
-        document.getElementById('rval').focus();
         }
 
         async function copyHEX() {
@@ -711,7 +708,6 @@ function applyHEX() {
             } catch (err) {
                 alert('Failed to copy result.');
             }
-        document.getElementById('hexarg').focus();
         }
 
 function updateUrlParameters(applyBtn) {
