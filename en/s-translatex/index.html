@@ -978,26 +978,26 @@ async function translateText() {
 
     const sl = sourceLang.value;
     const tl = targetLang.value;
-    const prompt = `Hello, please provide me the exact and accurate translation of the text "${text}" from the language code "${sl}" to the language code "${tl}", do not enclose the translated text inside asterisks or any other weird character unless prompted in the requested text and do not give any implicit explanation`;
-    const url = `https://api.apiaifree.com/v1/ask?q=${encodeURIComponent(prompt)}`;
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`;
 
     try {
         const res = await fetch(url);
-
-        if (!res.ok) {
-            throw new Error(`Translation request failed: ${res.status}`);
-        }
+        const data = await res.json();
 
         if (inputText.value.trim() !== text || sourceLang.value !== sl || targetLang.value !== tl) {
             return;
         }
 
-        outputText.value = await res.text();
+        if (data && data[0]) {
+            const translatedText = data[0].map(item => item[0]).join('');
+            outputText.value = translatedText;
+        } else {
+            outputText.value = 'Translation error.';
+        }
     } catch (err) {
         outputText.value = 'Error connecting to translation engine.';
     }
 }
-
             function changeTextsAlignment() {
                 if (rightAlignedLangCodes.includes(sourceLang.value)) {
                     inputText.dir = "rtl";
