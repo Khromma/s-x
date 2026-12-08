@@ -978,7 +978,7 @@ async function translateText() {
 
     const sl = sourceLang.value;
     const tl = targetLang.value;
-    const prompt = `Hello, please provide me the exact and accurate translation of the text "${text}" from the language code "${sl}" to the language code "${tl}", do not enclose the translated text inside asterisks or any other weird character unless prompted in the requested text`;
+    const prompt = `Hello, please provide me the exact and accurate translation of the text "${text}" from the language code "${sl}" to the language code "${tl}", do not enclose the translated text inside asterisks or any other weird character unless prompted in the requested text and do not give any implicit explanation`;
     const url = `https://api.apiaifree.com/v1/ask?q=${encodeURIComponent(prompt)}`;
 
     try {
