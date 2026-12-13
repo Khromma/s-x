@@ -18,7 +18,7 @@
                 margin: 0;
                 padding: 0;
                 font-family: 'Montserrat', sans-serif;
-                color: #000000;
+                color: #222222;
             }
 
 
@@ -31,7 +31,7 @@
 }
             
             html, body {
-                background-color: #ffffff;
+                background-color: #f9f8f6;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -58,7 +58,6 @@
 
             .main-text {
                 font-size: 24px;
-                font-weight: 400;
             }
         </style>
     </head>
@@ -67,5 +66,23 @@
             <img class="loading-circ" src="./assets/spinning-loading-circle.svg">
             <p class="main-text">Redirecting...</p>
         </div>
+        <script>
+            function getParams() {
+                var params = new URLSearchParams(window.location.search);
+                var toParam = params.get('to');
+
+                if (toParam) {
+                    setTimeout(() => {
+                        window.location.href = toParam;
+                    }, 4000);
+                } else {
+                    setTimeout(() => {
+                        window.location.href = './';
+                    }, 4000);
+                }
+            }
+
+            getParams();
+        </script>
     </body>
 </html>
