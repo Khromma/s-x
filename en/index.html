@@ -18,51 +18,9 @@
                 margin: 0;
                 padding: 0;
                 font-family: 'Montserrat', sans-serif;
-                color: #000000;
+                color: #222222;
             }
 
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 100;
-  src: url('../assets/montserrat-100.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 100;
-  src: url('../assets/montserrat-100italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 200;
-  src: url('../assets/montserrat-200.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 200;
-  src: url('../assets/montserrat-200italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 300;
-  src: url('../assets/montserrat-300.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 300;
-  src: url('../assets/montserrat-300italic.woff2') format('woff2');
-}
 @font-face {
   font-display: swap;
   font-family: 'Montserrat';
@@ -73,97 +31,13 @@
 @font-face {
   font-display: swap;
   font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 400;
-  src: url('../assets/montserrat-400italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 500;
-  src: url('../assets/montserrat-500.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 500;
-  src: url('../assets/montserrat-500italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 600;
-  src: url('../assets/montserrat-600.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 600;
-  src: url('../assets/montserrat-600italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
   font-style: normal;
   font-weight: 700;
   src: url('../assets/montserrat-700.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 700;
-  src: url('../assets/montserrat-700italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 800;
-  src: url('../assets/montserrat-800.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 800;
-  src: url('../assets/montserrat-800italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 900;
-  src: url('../assets/montserrat-900.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: 900;
-  src: url('../assets/montserrat-900italic.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: bold;
-  src: url('../assets/montserrat-700.woff2') format('woff2');
-}
-@font-face {
-  font-display: swap;
-  font-family: 'Montserrat';
-  font-style: italic;
-  font-weight: bold;
-  src: url('../assets/montserrat-700italic.woff2') format('woff2');
 }
             
             html, body {
-                background-color: #ffffff;
+                background-color: #f9f8f6;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -181,7 +55,7 @@
                 width: 100vw;
                 margin-left: calc(-50vw + 50%);
                 margin-right: calc(-50vw + 50%);
-                background-color: #ffffff !important;
+                background-color: #f9f8f6 !important;
                 z-index: 1000;
                 display: flex;
                 align-items: center;
@@ -203,7 +77,6 @@
                 font-size: clamp(18px, 4vw, 24px);
                 font-weight: 700;
                 letter-spacing: -0.5px;
-                color: #000000 !important;
             }
 
             .gradient-text {
@@ -241,7 +114,7 @@
                 margin-top: 30px;
                 border: 1px solid #e6e6e6;
                 border-radius: 25px;
-                background: #ffffff;
+                background-color: #f9f8f6;
             }
 
             .search-input {
@@ -252,7 +125,7 @@
                 border: 0;
                 outline: 0;
                 align-self: stretch;
-                background: transparent;
+                background-color: transparent;
                 font-size: 16px;
                 text-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
                 line-height: 1.5;
@@ -281,7 +154,7 @@
                 align-items: center;
                 justify-content: center;
                 transition: transform 0.15s ease, opacity 0.2s ease;
-                color: #ffffff !important;
+                color: #f9f8f6 !important;
                 width: 34px;
                 height: 34px;
             }
@@ -357,7 +230,7 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                background: #ffffff;
+                background-color: #f9f8f6;
             }
 
             .tool-card-top-img {
@@ -373,7 +246,7 @@
             .tool-card-top-name {
                 font-size: 18px;
                 letter-spacing: 1.5;
-                color: #000000;
+                color: #222222;
             }
 
             .tool-card-bottom {
@@ -389,13 +262,13 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                background: #ffffff;
+                background-color: #f9f8f6;
             }
 
             .tool-card-bottom-info-text {
                 font-size: 18px;
                 letter-spacing: 1.5;
-                color: #000000;
+                color: #222222;
             }
 
             .end-line {
@@ -421,37 +294,33 @@
 
             @media (prefers-color-scheme: dark) {
                 *, *::before, *::after {
-                    color: #ffffff !important;
+                    color: #f9f8f6 !important;
                 }
             
                 html, body {
-                    background-color: #3c3c3c !important;
+                    background-color: #222222 !important;
                 }
 
                 .sticky-header {
-                    background-color: #3c3c3c !important;
+                    background-color: #222222 !important;
                     border-bottom: 1px solid #2f2f2f !important;
                 }
 
-                .sticky-header h1 {
-                    color: #ffffff !important;
-                }
-
                 .search-bar {
-                    background: #3c3c3c !important;
+                    background-color: #222222 !important;
                     border: 1px solid #2f2f2f !important;
                 }
 
                 .search-input {
-                    color: #ffffff !important;
+                    color: #f9f8f6 !important;
                 }
 
                 .tool-card-top {
-                    background: #3c3c3c !important;
+                    background-color: #222222 !important;
                 }
 
                 .tool-card-bottom {
-                    background: #3c3c3c !important;
+                    background-color: #222222 !important;
                 }
 
                 .khromma-info {
