@@ -1,42 +1,30 @@
-<svg width="300" height="300" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+<svg width="300" height="300" viewBox="0 0 220 220" xmlns="http://w3.org">
     <defs>
         <clipPath id="ring">
             <path fill-rule="evenodd" d="M 110,0 A 110,110 0 1,0 110,220 A 110,110 0 1,0 110,0 Z M 110,42 A 68,68 0 1,1 110,178 A 68,68 0 1,1 110,42 Z"/>
         </clipPath>
 
-        <radialGradient id="c-red" cx="50%" cy="0%" r="75%">
+        <radialGradient id="c-red" cx="50%" cy="0%" r="86.6%">
             <stop offset="0%" stop-color="#ff0000" stop-opacity="1"/>
+            <stop offset="50%" stop-color="#ff0000" stop-opacity="0.85"/>
             <stop offset="100%" stop-color="#ff0000" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="c-yellow" cx="93.3%" cy="25%" r="75%">
-            <stop offset="0%" stop-color="#ffff00" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#ffff00" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="c-green" cx="93.3%" cy="75%" r="75%">
+        <radialGradient id="c-green" cx="93.3%" cy="75%" r="86.6%">
             <stop offset="0%" stop-color="#00ff00" stop-opacity="1"/>
+            <stop offset="50%" stop-color="#00ff00" stop-opacity="0.85"/>
             <stop offset="100%" stop-color="#00ff00" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="c-cyan" cx="50%" cy="100%" r="75%">
-            <stop offset="0%" stop-color="#00ffff" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#00ffff" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="c-blue" cx="6.7%" cy="75%" r="75%">
+        <radialGradient id="c-blue" cx="6.7%" cy="75%" r="86.6%">
             <stop offset="0%" stop-color="#0000ff" stop-opacity="1"/>
+            <stop offset="50%" stop-color="#0000ff" stop-opacity="0.85"/>
             <stop offset="100%" stop-color="#0000ff" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="c-magenta" cx="6.7%" cy="25%" r="75%">
-            <stop offset="0%" stop-color="#ff00ff" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#ff00ff" stop-opacity="0"/>
         </radialGradient>
     </defs>
 
     <g clip-path="url(#ring)">
-        <rect width="220" height="220" fill="#ffffff"/>
-        <rect width="220" height="220" fill="url(#c-red)" style="mix-blend-mode: multiply"/>
-        <rect width="220" height="220" fill="url(#c-yellow)" style="mix-blend-mode: multiply"/>
-        <rect width="220" height="220" fill="url(#c-green)" style="mix-blend-mode: multiply"/>
-        <rect width="220" height="220" fill="url(#c-cyan)" style="mix-blend-mode: multiply"/>
-        <rect width="220" height="220" fill="url(#c-blue)" style="mix-blend-mode: multiply"/>
-        <rect width="220" height="220" fill="url(#c-magenta)" style="mix-blend-mode: multiply"/>
+        <rect width="220" height="220" fill="#000000"/>
+        <rect width="220" height="220" fill="url(#c-red)" style="mix-blend-mode: screen"/>
+        <rect width="220" height="220" fill="url(#c-green)" style="mix-blend-mode: screen"/>
+        <rect width="220" height="220" fill="url(#c-blue)" style="mix-blend-mode: screen"/>
     </g>
 </svg>
