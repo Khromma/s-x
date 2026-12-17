@@ -1,4 +1,4 @@
-<svg width="300" height="300" viewBox="0 0 220 220" xmlns="http://w3.org">
+<svg width="300" height="300" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
     <defs>
         <clipPath id="ring">
             <path fill-rule="evenodd" d="M 110,0 A 110,110 0 1,0 110,220 A 110,110 0 1,0 110,0 Z M 110,42 A 68,68 0 1,1 110,178 A 68,68 0 1,1 110,42 Z"/>
